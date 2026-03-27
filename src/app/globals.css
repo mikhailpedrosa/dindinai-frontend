@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background-fin: #0a0c10;
+  --color-foreground-fin: #f0f2f5;
+  --color-primary-fin: #10b981;
+  --color-secondary-fin: #d4af37;
+  --color-accent-fin: #1e293b;
+  --color-card-fin: #161b22;
+  --border-fin: #30363d;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0a0c10;
+  --foreground: #f0f2f5;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.glass {
+  background: rgba(22, 27, 34, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bg-premium {
+  background: radial-gradient(circle at top right, #10b98122, transparent),
+              radial-gradient(circle at bottom left, #d4af3711, transparent);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* Custom Components utilizing our theme variables */
+.btn-primary {
+  background-color: var(--color-emerald-600);
+  color: white;
+  font-weight: 500;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.5rem;
+  transition-property: all;
+  transition-duration: 300ms;
+  box-shadow: 0 10px 15px -3px rgba(6, 78, 59, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-emerald-700);
+  transform: scale(1.05);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+.card-finance {
+  background: rgba(22, 27, 34, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  transition-property: color, border-color, background-color, fill, stroke;
+  transition-duration: 300ms;
+}
+
+.card-finance:hover {
+  border-color: rgba(16, 185, 129, 0.3);
 }
