@@ -10,6 +10,7 @@ import {
   FileText, Download, Share2, Printer, ChevronRight
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import MarkdownViewer from './MarkdownViewer';
 
 const COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#6366f1'];
 
@@ -153,9 +154,7 @@ export default function Dashboard({ data, onReset }: DashboardProps) {
         </div>
 
         <div className="prose prose-invert max-w-none prose-emerald">
-          <div className="whitespace-pre-wrap leading-relaxed text-slate-300">
-            {report_text}
-          </div>
+          <MarkdownViewer content={report_text} />
         </div>
         
         <div className="pt-6 border-t border-border flex justify-end gap-4">
